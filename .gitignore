@@ -156,3 +156,6 @@ Desktop.ini
 *.pid
 *.gz
 *.zip
+
+scripts/
+*.scp
