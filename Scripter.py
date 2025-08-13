@@ -3,8 +3,13 @@ import logging
 from pynput.keyboard import Key, Controller as KeyboardController
 from pynput.mouse import Button, Controller as MouseController
 
-logging.basicConfig(level=logging.INFO)
-
+logger = logging.getLogger('Scripter')
+logger.setLevel(logging.INFO)
+if not logger.handlers:
+    formatter = logging.Formatter('%(asctime)s - [%(name)s] - %(levelname)s - %(message)s')
+    handler = logging.StreamHandler()
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
 
 class Scripter:
     def __init__(self):
@@ -53,7 +58,6 @@ class Scripter:
         }
         
     def _get_keys(self, key):
-        """将字符串键名转换为pynput的Key对象"""
         if isinstance(key, str) and key.lower() in self.special_keys:
             return self.special_keys[key.lower()]
         return key
@@ -63,26 +67,26 @@ class Scripter:
         self.keyboard.press(key)
         time.sleep(duration / 1000.0)
         self.keyboard.release(key)
-        logging.info(f"按下按键: {keystr} {duration} 毫秒")
+        logger.info(f"按下按键: {keystr} {duration} 毫秒")
     
     def type(self, text):
         for char in text:
             char = self._get_keys(char)
             self.keyboard.press(char)
             self.keyboard.release(char)
-        logging.info(f"输入文本: {text}")
+        logger.info(f"输入文本: {text}")
     
     def move(self, x, y):
         self.mouse.position = (x, y)
-        logging.info(f"移动鼠标到: ({x}, {y})")
+        logger.info(f"移动鼠标到: ({x}, {y})")
     
     def lclick(self, num=1):
         self.mouse.click(Button.left, num)
-        logging.info(f"点击鼠标: 左键 {num} 次")
+        logger.info(f"点击鼠标: 左键 {num} 次")
     
     def rclick(self, num=1):
         self.mouse.click(Button.right, num)
-        logging.info(f"点击鼠标: 右键 {num} 次")
+        logger.info(f"点击鼠标: 右键 {num} 次")
     
     def mpress(self, key=0, duration=50):
         button = Button.left if key == 0 else Button.right
@@ -90,9 +94,8 @@ class Scripter:
         self.mouse.press(button)
         time.sleep(duration / 1000.0)
         self.mouse.release(button)
-        logging.info(f"按住鼠标: {buttonstr} {duration} 毫秒")
+        logger.info(f"按住鼠标: {buttonstr} {duration} 毫秒")
     
     def wait(self, duration):
         time.sleep(duration / 1000.0)
-        logging.info(f"等待: {duration} 毫秒")
-    
+        logger.info(f"等待: {duration} 毫秒")
