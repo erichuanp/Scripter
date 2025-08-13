@@ -74,6 +74,7 @@ class Scripter:
     
     def move(self, x, y):
         self.mouse.position = (x, y)
+        logging.info(f"移动鼠标到: ({x}, {y})")
     
     def lclick(self, num=1):
         self.mouse.click(Button.left, num)
